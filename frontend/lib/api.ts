@@ -1,6 +1,8 @@
 function getApiOrigin() {
-  if (typeof window === "undefined") return "http://127.0.0.1:8000";
-  return `http://${window.location.hostname}:8000`;
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "");
+  }
+  return "http://127.0.0.1:8000";
 }
 
 const getApiUrl = () => `${getApiOrigin()}/api`;
@@ -271,12 +273,7 @@ function getAiOrigin() {
   if (process.env.NEXT_PUBLIC_AI_URL) {
     return process.env.NEXT_PUBLIC_AI_URL.replace(/\/$/, "");
   }
-
-  if (typeof window === "undefined") {
-    return "http://127.0.0.1:8001";
-  }
-
-  return `http://${window.location.hostname}:8001`;
+  return "http://127.0.0.1:8001";
 }
 
 export type PlantPrediction = {
